@@ -6,7 +6,7 @@ import { NastoykiDto, NastoykiPricesDto } from "../../model/Nastoyki.ts"
 import { sanitizeNastoykiCreate, sanitizeNastoykiPricesCreate, sanitizeNastoykiPricesUpdate, sanitizeNastoykiUpdate } from "../../validation/nastoykiValidator.ts"
 
 
-const nastoykiService: NastoykiService = new NastoykiServiceImplFirestore
+const nastoykiService: NastoykiService = new NastoykiServiceImplFirestore();
 
 export const nastoykiController = {
 
