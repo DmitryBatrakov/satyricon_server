@@ -1,0 +1,1 @@
+export const NAME_REGEX = /^[\p{L}\p{M}0-9 \s',.\-–—()'"]+$/u;
