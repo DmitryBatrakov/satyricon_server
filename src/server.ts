@@ -11,7 +11,6 @@ import { freeAlcWineRouter } from "./routes/freeAlcWineRouter.ts";
 import { freeAlcBeerRouter } from "./routes/freeAlcBeerRouter.ts";
 import { HOST, DEFAULT_PORT, ALLOWED_ORIGINS } from "./config/serverConfig.ts";
 import cors from "cors";
-import { analyticsRouter } from "./routes/analysticsRouter.ts";
 
 export const launchServer = () => {
     const app = express();
@@ -25,27 +24,16 @@ export const launchServer = () => {
         .split(",")
         .map((s) => s.trim());
 
-    // app.use(
-    //     cors({
-    //         origin: allowedOrigins,
-    //         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    //         allowedHeaders: ["Content-Type", "Authorization"],
-    //         maxAge: 86400,
-    //     })
-    // );
-
-    const corsOptions: cors.CorsOptions = {
-        origin: allowedOrigins,
-        credentials: true, // <-- ВКЛЮЧИТЬ
-        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Authorization"],
-        maxAge: 86400,
-    };
-
-    app.use(cors(corsOptions));
+    app.use(
+        cors({
+            origin: allowedOrigins,
+            methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            allowedHeaders: ["Content-Type", "Authorization"],
+            maxAge: 86400,
+        })
+    );
 
     app.use(express.json());
-    app.use("/api/analytics", analyticsRouter);
 
     app.get("/", (_req, res) => res.status(200).json({ ok: true }));
     app.get("/health", (_req, res) => res.status(200).send("ok"));
